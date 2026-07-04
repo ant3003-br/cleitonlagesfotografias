@@ -2,7 +2,7 @@
 // já otimizadas e ordenadas numericamente pelo nome do arquivo.
 // Usado apenas como PRÉVIA na Home — o portfólio completo, organizado por
 // tema, fica na página /portfolio (veja src/data/albums.js).
-const modules = import.meta.glob("../assets/portfolio/*/*.jpg", {
+const modules = import.meta.glob("../assets/portfolio/*/*.{jpg,jpeg,webp,JPG,JPEG,WEBP}", {
   eager: true,
   import: "default",
 });
