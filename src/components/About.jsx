@@ -1,5 +1,10 @@
-import aboutImage from "../assets/portfolio/casal/portfolio-02.jpg";
+import { heroImages } from "../data/heroImages.js";
 import { aboutContent, business } from "../data/siteData.js";
+
+// Usa uma foto do conjunto do Hero (pasta que sempre existe no projeto).
+// Evita depender de um arquivo específico do portfólio, que pode ser
+// movido/renomeado quando as fotos são reorganizadas por categoria.
+const aboutImage = heroImages[2]?.src ?? heroImages[0]?.src;
 
 export default function About() {
   return (
@@ -7,12 +12,14 @@ export default function About() {
       <div className="max-w-content mx-auto grid md:grid-cols-2 gap-14 md:gap-16 items-center">
         <div className="relative order-2 md:order-1">
           <div className="relative overflow-hidden">
-            <img
-              src={aboutImage}
-              alt="Detalhe fotografado por Cleiton Lages Fotografias"
-              className="w-full h-[420px] md:h-[560px] object-cover"
-              loading="lazy"
-            />
+            {aboutImage && (
+              <img
+                src={aboutImage}
+                alt="Detalhe fotografado por Cleiton Lages Fotografias"
+                className="w-full h-[420px] md:h-[560px] object-cover"
+                loading="lazy"
+              />
+            )}
           </div>
           {/* Cantos de moldura — assinatura visual do site */}
           <div className="absolute -top-3 -left-3 w-10 h-10 border-t border-l border-ink hidden sm:block" aria-hidden="true" />
