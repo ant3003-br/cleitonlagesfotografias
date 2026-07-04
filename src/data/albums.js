@@ -1,18 +1,30 @@
 import { coverageTypes } from "./siteData.js";
 
-// Carrega TODAS as imagens de todas as subpastas de categoria em
-// src/assets/portfolio/<categoria>/*.jpg — automaticamente, sem precisar
-// listar arquivos manualmente. Para adicionar fotos a um álbum, basta
-// colocar o arquivo .jpg dentro da subpasta correspondente.
 const modules = import.meta.glob("../assets/portfolio/*/*.jpg", {
   eager: true,
   import: "default",
 });
 
+function isCoverFilename(path) {
+  const filename = path.split("/").pop() ?? "";
+  const nameWithoutExt = filename.replace(/\.[^.]+$/, "").toLowerCase();
+  return nameWithoutExt === "capa" || nameWithoutExt === "cover";
+}
+
+function sortWithCoverFirst(paths) {
+  return [...paths].sort((a, b) => {
+    const aCover = isCoverFilename(a);
+    const bCover = isCoverFilename(b);
+    if (aCover && !bCover) return -1;
+    if (bCover && !aCover) return 1;
+    return a.localeCompare(b, undefined, { numeric: true });
+  });
+}
+
 function imagesForSlug(slug) {
-  const paths = Object.keys(modules)
-    .filter((path) => path.includes(`/portfolio/${slug}/`))
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const paths = sortWithCoverFirst(
+    Object.keys(modules).filter((path) => path.includes(`/portfolio/${slug}/`))
+  );
 
   return paths.map((path, i) => ({
     id: `${slug}-${i + 1}`,
