@@ -1,10 +1,8 @@
+import { aboutImages } from "../data/aboutImages.js";
 import { heroImages } from "../data/heroImages.js";
 import { aboutContent, business } from "../data/siteData.js";
 
-// Usa uma foto do conjunto do Hero (pasta que sempre existe no projeto).
-// Evita depender de um arquivo específico do portfólio, que pode ser
-// movido/renomeado quando as fotos são reorganizadas por categoria.
-const aboutImage = heroImages[2]?.src ?? heroImages[0]?.src;
+const aboutImage = aboutImages[0]?.src ?? heroImages[2]?.src ?? heroImages[0]?.src;
 
 export default function About() {
   return (
