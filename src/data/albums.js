@@ -1,25 +1,10 @@
 import { coverageTypes } from "./siteData.js";
+import { sortWithCoverFirst } from "../utils/sortWithCoverFirst.js";
 
 const modules = import.meta.glob("../assets/portfolio/*/*.jpg", {
   eager: true,
   import: "default",
 });
-
-function isCoverFilename(path) {
-  const filename = path.split("/").pop() ?? "";
-  const nameWithoutExt = filename.replace(/\.[^.]+$/, "").toLowerCase();
-  return nameWithoutExt === "capa" || nameWithoutExt === "cover";
-}
-
-function sortWithCoverFirst(paths) {
-  return [...paths].sort((a, b) => {
-    const aCover = isCoverFilename(a);
-    const bCover = isCoverFilename(b);
-    if (aCover && !bCover) return -1;
-    if (bCover && !aCover) return 1;
-    return a.localeCompare(b, undefined, { numeric: true });
-  });
-}
 
 function imagesForSlug(slug) {
   const paths = sortWithCoverFirst(
