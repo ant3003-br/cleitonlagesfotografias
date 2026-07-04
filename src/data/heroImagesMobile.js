@@ -1,4 +1,4 @@
-const modules = import.meta.glob("../assets/hero/celular/*.jpg", {
+const modules = import.meta.glob("../assets/hero/celular/*.{jpg,jpeg,webp,JPG,JPEG,WEBP}", {
   eager: true,
   import: "default",
 });
