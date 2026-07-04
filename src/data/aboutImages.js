@@ -1,6 +1,6 @@
 import { sortWithCoverFirst } from "../utils/sortWithCoverFirst.js";
 
-const modules = import.meta.glob("../assets/sobre/*.jpg", {
+const modules = import.meta.glob("../assets/sobre/*.{jpg,jpeg,webp,JPG,JPEG,WEBP}", {
   eager: true,
   import: "default",
 });
