@@ -1,8 +1,8 @@
-// Carrega automaticamente todas as imagens de src/assets/portfolio,
+// Carrega automaticamente todas as imagens de src/assets/portfolio/<categoria>,
 // já otimizadas e ordenadas numericamente pelo nome do arquivo.
-// Para adicionar/remover fotos do portfólio, basta editar os arquivos
-// dentro de src/assets/portfolio — nenhum código precisa mudar.
-const modules = import.meta.glob("../assets/portfolio/*.jpg", {
+// Usado apenas como PRÉVIA na Home — o portfólio completo, organizado por
+// tema, fica na página /portfolio (veja src/data/albums.js).
+const modules = import.meta.glob("../assets/portfolio/*/*.jpg", {
   eager: true,
   import: "default",
 });

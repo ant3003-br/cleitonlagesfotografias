@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { services } from "../data/siteData.js";
+import { IconArrowRight } from "./Icons.jsx";
 
 export default function Services() {
   return (
@@ -19,6 +21,16 @@ export default function Services() {
               <p className="text-graphite font-light leading-relaxed text-[15px]">{service.description}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            to="/servicos"
+            className="focus-ring inline-flex items-center gap-2 border border-ink px-8 py-3.5 text-[13px] tracking-[0.12em] uppercase text-ink hover:bg-ink hover:text-paper transition-colors"
+          >
+            Ver todas as coberturas
+            <IconArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

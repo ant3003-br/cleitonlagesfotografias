@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { logoForDarkBg } from "../data/logos.js";
-import { business, navLinks, socialLinks, services } from "../data/siteData.js";
+import { business, navLinks, socialLinks, coverageTypes } from "../data/siteData.js";
 import { IconInstagram, IconFacebook, IconWhatsApp, IconMail } from "./Icons.jsx";
 
 const iconByName = { instagram: IconInstagram, facebook: IconFacebook };
@@ -11,9 +12,9 @@ export default function Footer() {
     <footer className="bg-ink text-paper pt-20 pb-8 px-6 lg:px-10">
       <div className="max-w-content mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-12 mb-16">
         <div className="sm:col-span-2 md:col-span-1">
-          <a href="#inicio" className="focus-ring-light inline-block mb-5">
-            <img src={logoForDarkBg} alt={business.name} className="h-8 w-auto object-contain" width={700} height={233} />
-          </a>
+          <Link to="/#inicio" className="focus-ring-light inline-block mb-5">
+            <img src={logoForDarkBg} alt={business.name} className="h-9 w-auto object-contain" width={700} height={233} />
+          </Link>
           <p className="text-paper/70 text-[14px] font-light leading-relaxed max-w-[220px]">
             Fotografia de casamentos, debutantes e ensaios em Contagem e Grande BH.
           </p>
@@ -24,24 +25,35 @@ export default function Footer() {
           <ul className="space-y-3">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="focus-ring-light text-[14px] text-paper/80 hover:text-paper font-light transition-colors">
+                <Link to={link.href} className="focus-ring-light text-[14px] text-paper/80 hover:text-paper font-light transition-colors">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-paper/60 mb-5">Serviços</p>
+          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-paper/60 mb-5">Coberturas</p>
           <ul className="space-y-3">
-            {services.map((service) => (
-              <li key={service.number}>
-                <a href="#servicos" className="focus-ring-light text-[14px] text-paper/80 hover:text-paper font-light transition-colors">
-                  {service.title}
-                </a>
+            {coverageTypes.slice(0, 6).map((coverage) => (
+              <li key={coverage.slug}>
+                <Link
+                  to={`/portfolio/${coverage.slug}`}
+                  className="focus-ring-light text-[14px] text-paper/80 hover:text-paper font-light transition-colors"
+                >
+                  {coverage.name}
+                </Link>
               </li>
             ))}
+            <li>
+              <Link
+                to="/servicos"
+                className="focus-ring-light text-[14px] text-paper/60 hover:text-paper font-light transition-colors underline underline-offset-2"
+              >
+                Ver todas
+              </Link>
+            </li>
           </ul>
         </div>
 

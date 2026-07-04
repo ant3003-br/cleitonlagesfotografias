@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { heroImages } from "../data/heroImages.js";
 import { heroContent, business } from "../data/siteData.js";
 import { IconChevronLeft, IconChevronRight, IconWhatsApp } from "./Icons.jsx";
@@ -88,7 +89,7 @@ export default function Hero() {
         </p>
 
         <h1
-          className="font-display text-paper text-[42px] leading-[1.1] sm:text-[58px] sm:leading-[1.05] md:text-[84px] lg:text-[96px] md:leading-[0.98] font-medium max-w-3xl animate-fadeInUp motion-reduce:animate-none"
+          className="font-display text-paper text-[34px] leading-[1.15] sm:text-[46px] sm:leading-[1.1] md:text-[64px] lg:text-[72px] md:leading-[1.02] font-medium max-w-3xl animate-fadeInUp motion-reduce:animate-none"
           style={{ animationDelay: "120ms", animationFillMode: "backwards" }}
         >
           {heroContent.headlineLines.map((line) => (
@@ -118,12 +119,12 @@ export default function Hero() {
             <IconWhatsApp className="w-4 h-4" />
             {heroContent.ctaPrimary}
           </a>
-          <a
-            href="#portfolio"
+          <Link
+            to="/portfolio"
             className="focus-ring-light inline-flex items-center gap-2 border border-paper/40 text-paper px-8 py-4 text-[13px] tracking-[0.12em] uppercase hover:border-paper transition-colors"
           >
             {heroContent.ctaSecondary}
-          </a>
+          </Link>
         </div>
       </div>
 

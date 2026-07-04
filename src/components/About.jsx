@@ -1,4 +1,4 @@
-import aboutImage from "../assets/portfolio/portfolio-45.jpg";
+import aboutImage from "../assets/portfolio/casal/portfolio-02.jpg";
 import { aboutContent, business } from "../data/siteData.js";
 
 export default function About() {

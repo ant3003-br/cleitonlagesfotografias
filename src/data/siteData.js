@@ -11,9 +11,9 @@ export const business = {
   state: "MG",
   serviceArea: "Contagem e Região Metropolitana de Belo Horizonte",
   email: "cleitonalagesfoto@gmail.com",
-  // "Fonte" do briefing interpretado como telefone fixo (Fone)
-  phoneDisplay: "(31) 2557-1239",
-  phoneHref: "tel:+553125571239",
+  // Único número de contato do fotógrafo — usado tanto para ligação quanto WhatsApp
+  phoneDisplay: "+55 31 98531-0266",
+  phoneHref: "tel:+5531985310266",
   whatsappDisplay: "+55 31 98531-0266",
   whatsappHref: "https://wa.me/5531985310266",
   whatsappNumberRaw: "5531985310266",
@@ -32,12 +32,14 @@ export const socialLinks = [
   },
 ];
 
+// Início/Sobre/Contato continuam sendo âncoras dentro da Home ("/#sobre").
+// Serviços e Portfólio agora são páginas próprias.
 export const navLinks = [
-  { label: "Início", href: "#inicio" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Portfólio", href: "#portfolio" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/#inicio" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Portfólio", href: "/portfolio" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 export const heroContent = {
@@ -101,8 +103,73 @@ export const differentials = [
 
 export const eventTypes = [
   "Casamento",
-  "Debutante (15 anos)",
-  "Ensaio pré-wedding",
-  "Ensaio pós-wedding",
+  "Pós Casamento",
+  "Casal (Pré Casamento)",
+  "Família",
+  "Gestante",
+  "Sensual",
+  "Feminino",
+  "Masculino",
+  "Editorial",
+  "Aniversário Infantil",
   "Outro",
+];
+
+// =============================================================
+// COBERTURAS / ÁLBUNS DO PORTFÓLIO
+// Mesma lista usada na página de Serviços e na página de Álbuns.
+// A ordem aqui definida é a ordem em que aparecem no site.
+// slug = nome exato da pasta dentro de src/assets/portfolio/
+// =============================================================
+export const coverageTypes = [
+  {
+    slug: "casamento",
+    name: "Casamento",
+    description: "Cobertura completa do grande dia, da cerimônia à festa.",
+  },
+  {
+    slug: "pos-casamento",
+    name: "Pós Casamento",
+    description: "Ensaio fotográfico após o casamento, em cenários especiais.",
+  },
+  {
+    slug: "casal",
+    name: "Casal (Pré Casamento)",
+    description: "Ensaio para casais, celebrando a fase do namoro ou noivado.",
+  },
+  {
+    slug: "familia",
+    name: "Família",
+    description: "Registros espontâneos e afetivos em família.",
+  },
+  {
+    slug: "gestante",
+    name: "Gestante",
+    description: "Ensaio para celebrar a espera do bebê.",
+  },
+  {
+    slug: "sensual",
+    name: "Sensual",
+    description: "Ensaio artístico e intimista, com elegância e bom gosto.",
+  },
+  {
+    slug: "feminino",
+    name: "Feminino",
+    description: "Ensaio individual para valorizar a personalidade feminina.",
+  },
+  {
+    slug: "masculino",
+    name: "Masculino",
+    description: "Ensaio individual com estética e atitude.",
+  },
+  {
+    slug: "editorial",
+    name: "Editorial",
+    description: "Produções conceituais, com direção de arte e olhar autoral.",
+  },
+  {
+    slug: "infantil",
+    name: "Aniversário Infantil",
+    description: "Registro dos momentos especiais da festa das crianças.",
+  },
 ];

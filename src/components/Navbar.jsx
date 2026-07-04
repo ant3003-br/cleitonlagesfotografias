@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useScrollY } from "../hooks/useScrollY.js";
 import { logoForLightBg, logoForDarkBg } from "../data/logos.js";
 import { business, navLinks } from "../data/siteData.js";
@@ -6,8 +7,15 @@ import { IconMenu, IconClose, IconWhatsApp } from "./Icons.jsx";
 
 export default function Navbar() {
   const scrollY = useScrollY();
-  const isScrolled = scrollY > 48;
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+
+  // O efeito "transparente sobre a foto" só faz sentido na Home, que tem
+  // o Hero em tela cheia logo no topo. Nas demais páginas o menu já
+  // nasce sólido, pois o topo delas não é uma foto de fundo.
+  const isHome = location.pathname === "/";
+  const isScrolled = scrollY > 48;
+  const solid = !isHome || isScrolled || isOpen;
 
   // trava o scroll do body quando o menu mobile está aberto
   useEffect(() => {
@@ -33,7 +41,10 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const solid = isScrolled || isOpen;
+  // fecha o menu mobile automaticamente ao trocar de rota
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
 
   return (
     <header
@@ -42,28 +53,28 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-content mx-auto px-6 lg:px-10 flex items-center justify-between h-20 md:h-24">
-        <a href="#inicio" className="focus-ring shrink-0" aria-label={`${business.name} — página inicial`}>
+        <Link to="/#inicio" className="focus-ring shrink-0" aria-label={`${business.name} — página inicial`}>
           <img
             src={solid ? logoForLightBg : logoForDarkBg}
             alt={business.name}
-            className="h-9 md:h-11 w-auto object-contain max-w-[160px] transition-opacity duration-300"
+            className="h-11 md:h-14 w-auto object-contain max-w-[190px] transition-opacity duration-300"
             width={700}
             height={233}
           />
-        </a>
+        </Link>
 
         {/* Navegação desktop */}
         <div className="hidden md:flex items-center gap-9">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className={`focus-ring font-sans text-[13px] tracking-[0.14em] uppercase transition-colors ${
                 solid ? "text-graphite hover:text-ink" : "text-paper/80 hover:text-paper"
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -107,14 +118,14 @@ export default function Navbar() {
       >
         <div className="px-6 py-6 flex flex-col gap-1">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               onClick={() => setIsOpen(false)}
               className="focus-ring py-3 font-display text-2xl text-ink border-b border-line last:border-none"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <a
             href={business.whatsappHref}

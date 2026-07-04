@@ -1,13 +1,13 @@
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import About from "./components/About.jsx";
-import Services from "./components/Services.jsx";
-import Differentials from "./components/Differentials.jsx";
-import Gallery from "./components/Gallery.jsx";
-import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import ScrollManager from "./components/ScrollManager.jsx";
+import Home from "./pages/Home.jsx";
+import ServicosPage from "./pages/ServicosPage.jsx";
+import PortfolioAlbunsPage from "./pages/PortfolioAlbunsPage.jsx";
+import AlbumPage from "./pages/AlbumPage.jsx";
 
 export default function App() {
   return (
@@ -19,15 +19,16 @@ export default function App() {
         Pular para o conteúdo
       </a>
 
+      <ScrollManager />
       <Navbar />
 
       <main id="conteudo">
-        <Hero />
-        <About />
-        <Services />
-        <Differentials />
-        <Gallery />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/servicos" element={<ServicosPage />} />
+          <Route path="/portfolio" element={<PortfolioAlbunsPage />} />
+          <Route path="/portfolio/:slug" element={<AlbumPage />} />
+        </Routes>
       </main>
 
       <Footer />
