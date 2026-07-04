@@ -1,7 +1,7 @@
 import { coverageTypes } from "./siteData.js";
 import { sortWithCoverFirst } from "../utils/sortWithCoverFirst.js";
 
-const modules = import.meta.glob("../assets/portfolio/*/*.jpg", {
+const modules = import.meta.glob("../assets/portfolio/*/*.{jpg,jpeg,webp,JPG,JPEG,WEBP}", {
   eager: true,
   import: "default",
 });
