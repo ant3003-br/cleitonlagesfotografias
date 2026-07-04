@@ -1,12 +1,14 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { galleryImages } from "../data/galleryImages.js";
+import { shuffleArray } from "../utils/shuffle.js";
 import MasonryGallery from "./MasonryGallery.jsx";
 import { IconArrowRight } from "./Icons.jsx";
 
 const TEASER_COUNT = 12;
 
 export default function Gallery() {
-  const teaserImages = galleryImages.slice(0, TEASER_COUNT);
+  const teaserImages = useMemo(() => shuffleArray(galleryImages).slice(0, TEASER_COUNT), []);
 
   return (
     <section id="portfolio" className="py-24 md:py-32 px-6 lg:px-10 bg-paper scroll-mt-20">
