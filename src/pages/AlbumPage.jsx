@@ -1,8 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { getAlbumBySlug, albums } from "../data/albums.js";
-import { business } from "../data/siteData.js";
 import MasonryGallery from "../components/MasonryGallery.jsx";
-import { IconChevronLeft, IconWhatsApp } from "../components/Icons.jsx";
+import { IconChevronLeft, IconWhatsApp } from "../components/Icons.jsx"; // Certifique-se de que o IconWhatsApp está importado aqui se ele vier desse arquivo
 
 export default function AlbumPage() {
   const { slug } = useParams();
@@ -28,9 +27,6 @@ export default function AlbumPage() {
 
   const otherAlbums = albums.filter((a) => a.slug !== slug && a.count > 0);
 
-  const whatsappMessage = `Olá! Vi o álbum de ${album.name} no site e gostaria de mais informações sobre esse tipo de cobertura.`;
-  const whatsappHref = `${business.whatsappHref}?text=${encodeURIComponent(whatsappMessage)}`;
-
   return (
     <>
       <section className="pt-32 pb-12 md:pt-40 md:pb-14 px-6 lg:px-10 bg-paper">
@@ -48,16 +44,20 @@ export default function AlbumPage() {
           <h1 className="font-display text-[36px] md:text-[56px] leading-[1.05] font-medium text-ink mb-3">
             {album.name}
           </h1>
-          <p className="text-graphite font-light text-[15px] max-w-xl mb-8">{album.description}</p>
+          <p className="text-graphite font-light text-[15px] max-w-xl mb-6">{album.description}</p>
           
-            href={whatsappHref}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 bg-ink text-paper px-7 py-3.5 text-[13px] tracking-[0.12em] uppercase hover:bg-ink/85 transition-colors"
-          >
-            <IconWhatsApp className="w-4 h-4" />
-            Quero um orçamento para {album.name}
-          </a>
+          {/* Botão do WhatsApp inserido de forma segura dentro da div principal */}
+          <div>
+            <a 
+              href={`https://wa.me/SEUNUMERO`} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors"
+            >
+              <IconWhatsApp className="w-4 h-4" />
+              Quero um orçamento para {album.name}
+            </a>
+          </div>
         </div>
       </section>
 
