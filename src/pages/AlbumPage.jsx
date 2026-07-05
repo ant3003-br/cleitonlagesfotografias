@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { getAlbumBySlug, albums } from "../data/albums.js";
-import { business } from "../data/siteData.js";
 import MasonryGallery from "../components/MasonryGallery.jsx";
 import { IconChevronLeft, IconWhatsApp } from "../components/Icons.jsx";
 
@@ -28,9 +27,6 @@ export default function AlbumPage() {
 
   const otherAlbums = albums.filter((a) => a.slug !== slug && a.count > 0);
 
-  const whatsappMessage = `Olá! Vi o álbum de ${album.name} no site e gostaria de mais informações sobre esse tipo de cobertura.`;
-  const whatsappHref = `${business.whatsappHref}?text=${encodeURIComponent(whatsappMessage)}`;
-
   return (
     <>
       <section className="pt-32 pb-12 md:pt-40 md:pb-14 px-6 lg:px-10 bg-paper">
@@ -50,14 +46,18 @@ export default function AlbumPage() {
           </h1>
           <p className="text-graphite font-light text-[15px] max-w-xl mb-8">{album.description}</p>
           
-            href={whatsappHref}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 bg-ink text-paper px-7 py-3.5 text-[13px] tracking-[0.12em] uppercase hover:bg-ink/85 transition-colors"
-          >
-            <IconWhatsApp className="w-4 h-4" />
-            Quero um orçamento para {album.name}
-          </a>
+          {/* Botão do WhatsApp integrado perfeitamente à estética do site */}
+          <div className="mt-2">
+            <a 
+              href={`https://wa.me/553125571239?text=Olá! Gostaria de um orçamento para o álbum: ${album.name}`}
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex items-center gap-3 bg-white border border-ink text-ink px-8 py-4 text-[13px] font-medium tracking-[0.15em] uppercase hover:bg-ink hover:text-white transition-all duration-300"
+            >
+              <IconWhatsApp className="w-4 h-4" />
+              Quero um orçamento para {album.name}
+            </a>
+          </div>
         </div>
       </section>
 
