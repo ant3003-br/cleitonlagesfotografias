@@ -49,9 +49,9 @@ export default function AlbumPage() {
           {/* Botão do WhatsApp integrado perfeitamente à estética do site */}
           <div className="mt-2">
             <a 
-              href={`https://wa.me/553125571239?text=Olá! Gostaria de um orçamento para o álbum: ${album.name}`}
+              href={`https://wa.me/5531985310266?text=${encodeURIComponent(`Olá! Gostaria de um orçamento para o álbum: ${album.name}`)}`}
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="focus-ring inline-flex items-center gap-3 bg-white border border-ink text-ink px-8 py-4 text-[13px] font-medium tracking-[0.15em] uppercase hover:bg-ink hover:text-white transition-all duration-300"
             >
               <IconWhatsApp className="w-4 h-4" />
